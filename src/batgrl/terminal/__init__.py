@@ -2,7 +2,7 @@
 
 import asyncio
 import sys
-from collections.abc import Callable, Iterator
+from collections.abc import Callable, Generator
 from contextlib import contextmanager
 from typing import Final, cast
 
@@ -32,7 +32,7 @@ _SIXEL_SUPPORT: Final = 4
 @contextmanager
 def app_mode(
     terminal: Vt100Terminal, event_handler: Callable[[list[Event]], None]
-) -> Iterator[None]:
+) -> Generator[None]:
     """
     Put terminal into app mode and dispatch input events.
 
