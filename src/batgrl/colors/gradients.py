@@ -1,7 +1,7 @@
 """Functions for blending colors and creating color gradients."""
 
 from math import sin, tau
-from typing import cast
+from typing import cast, overload
 
 import numpy as np
 
@@ -119,6 +119,14 @@ def gradient[T: (Color, AColor, tuple[int, ...])](
             )
         )
     return gradient
+
+
+@overload
+def rainbow_gradient(n: int, *, alpha: None = None) -> list[Color]: ...
+
+
+@overload
+def rainbow_gradient(n: int, *, alpha: int) -> list[AColor]: ...
 
 
 def rainbow_gradient(n: int, *, alpha: int | None = None) -> list[Color] | list[AColor]:
